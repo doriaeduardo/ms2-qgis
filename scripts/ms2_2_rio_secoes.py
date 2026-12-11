@@ -25,6 +25,7 @@ import math
 
 from qgis.PyQt.QtCore import QCoreApplication, QVariant
 from qgis.core import (
+    NULL,
     QgsProcessingAlgorithm,
     QgsProcessingParameterFile,
     QgsProcessingParameterString,
@@ -303,8 +304,16 @@ class RioSecoes(QgsProcessingAlgorithm):
         idx_dt = sec_edit.fields().indexOf('dist_trecho_m')
         di_por_fid = {fid: (di, (di - (registros[i-1][1] if i > 0 else 0.0)))
                       for i, (fid, di, g) in enumerate(registros)}
+        # secoes ignoradas (nao cruzam o rio): limpa os valores que possam ter de uma
+        # rodada anterior, para os Scripts 3-5 nao as usarem. O desenho e' mantido.
+        idx_limpar = [i for i in (sec_edit.fields().indexOf(c) for c in
+                      ('ID', 'Di_m', 'dist_trecho_m', 'cotamax', 'Velocidade', 'profundidade'))
+                      if i >= 0]
         with edit(sec_edit):
             for f in sec_edit.getFeatures():
+                if f.id() not in fid_to_ordem:
+                    for i in idx_limpar:
+                        sec_edit.changeAttributeValue(f.id(), i, NULL)
                 if f.id() in fid_to_ordem:
                     ordem = fid_to_ordem[f.id()]
                     di, dt = di_por_fid[f.id()]

@@ -22,6 +22,7 @@ import zipfile
 from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtCore import QCoreApplication
 from qgis.core import (
+    NULL,
     QgsProcessingAlgorithm,
     QgsProcessingParameterFile,
     QgsProcessingParameterString,
@@ -146,7 +147,8 @@ class Perigo(QgsProcessingAlgorithm):
         fidx = sec.fields().indexOf('Velocidade')
         if fidx < 0:
             raise QgsProcessingException('_SecTrans sem o campo Velocidade - rode o Script 3.')
-        if sum(1 for f in sec.getFeatures() if f['Velocidade'] is not None) < 2:
+        if sum(1 for f in sec.getFeatures()
+               if f['Velocidade'] is not None and f['Velocidade'] != NULL) < 2:
             raise QgsProcessingException('Menos de 2 secoes com Velocidade - rode o Script 3.')
 
         prof = QgsRasterLayer(prof_path, 'prof')

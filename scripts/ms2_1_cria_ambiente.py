@@ -715,8 +715,7 @@ class CriaAmbiente(QgsProcessingAlgorithm):
             espac_m = dmax_km * 1000.0 / 20.0
             qmax, _qf, _qm = self._vazao_pico(volume_hm3, altura_m)
             feedback.pushInfo(
-                'Dmax (extensao da mancha) = %.2f km | espacamento secoes = %.0f m (21 secoes)'
-                % (dmax_km, espac_m))
+                'Dmax (extensao da mancha) = %.2f km' % dmax_km)
             if qmax:
                 feedback.pushInfo('Vazao de pico Qmax (Froehlich) = %.1f m3/s'
                                   ' [ref. MMC nao usada = %.1f m3/s]'

@@ -19,6 +19,7 @@ import math
 
 from qgis.PyQt.QtCore import QCoreApplication, QVariant
 from qgis.core import (
+    NULL,
     QgsProcessingAlgorithm,
     QgsProcessingParameterFile,
     QgsProcessingParameterString,
@@ -109,10 +110,11 @@ class Manchas(QgsProcessingAlgorithm):
         sec = QgsVectorLayer('%s|layername=%s' % (gpkg, cfg['sectrans']), 'sec', 'ogr')
         if sec.fields().indexOf('cotamax') < 0:
             raise QgsProcessingException('_SecTrans sem o campo cotamax - rode o Script 3 antes.')
-        feats = [f for f in sec.getFeatures() if f['cotamax'] is not None]
+        feats = [f for f in sec.getFeatures() if f['cotamax'] is not None and f['cotamax'] != NULL
+                 and f['ID'] is not None and f['ID'] != NULL]
         if len(feats) < 2:
             raise QgsProcessingException('Menos de 2 secoes com cotamax - rode o Script 3.')
-        feats.sort(key=lambda f: (f['ID'] if f['ID'] is not None else 1e9))
+        feats.sort(key=lambda f: f['ID'])
 
         # extensao/resolucao do MDE (para alinhar o WSE)
         ext = mde.extent()

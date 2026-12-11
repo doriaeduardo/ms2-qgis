@@ -19,6 +19,7 @@ import datetime
 
 from qgis.PyQt.QtCore import QCoreApplication, QVariant
 from qgis.core import (
+    NULL,
     QgsProcessingAlgorithm,
     QgsProcessingParameterFile,
     QgsProcessingParameterString,
@@ -423,14 +424,22 @@ class Hidraulica(QgsProcessingAlgorithm):
         i_v = sec.fields().indexOf('Velocidade')
         i_p = sec.fields().indexOf('profundidade')
         por_id = {s['id']: s for s in secoes}
+        n_fora = 0
         with edit(sec):
             for f in sec.getFeatures():
                 sid = f['ID']
-                if sid is not None and int(sid) in por_id:
+                if sid is None or sid == NULL:   # secao fora do calculo (ver Script 2)
+                    n_fora += 1
+                    continue
+                if int(sid) in por_id:
                     s = por_id[int(sid)]
                     sec.changeAttributeValue(f.id(), i_cm, float(round(s['cotamax'], 3)))
                     sec.changeAttributeValue(f.id(), i_v, float(round(s['vel'], 3)))
                     sec.changeAttributeValue(f.id(), i_p, float(round(s['prof'], 3)))
+
+        if n_fora:
+            feedback.pushWarning('%d secao(oes) ficaram fora do calculo: nao cruzam o rio, ou foram '
+                                 'desenhadas depois do Script 2 (nesse caso, rode-o de novo).' % n_fora)
 
         # atualiza config
         cfg['manning_n'] = n_manning

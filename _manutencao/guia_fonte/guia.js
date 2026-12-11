@@ -118,19 +118,29 @@ c.push(IMG('f11_resultado.jpg', 6.6)); c.push(CAP('Resultado final: perigo hidro
 
 // ---------------- Parte 3
 c.push(H('Parte 3 — Agora desenhe você mesmo (exercício)'));
-c.push(P('Na Parte 2, o rio e as seções vieram prontos (desenhados por um técnico da ANA) e serviram para conferir a instalação. Numa barragem real, é você quem desenha os dois — é a etapa que exige prática de SIG e a que mais influencia o resultado. Refaça a 23508 desenhando:'));
-c.push(P('18. Abra um projeto novo (Projeto → Novo) e rode de novo o 1 - Cria Ambiente com o ID 23508, mas escolha **outra Pasta de Trabalho** (ex.: Documentos\\Barragens\\23508_desenho) — na mesma pasta, as camadas da Parte 2 seriam apagadas. No log, a linha **Dmax (extensao da mancha) = 6.77 km | espacamento secoes = 338 m** indica que o rio deve ter cerca de 6,8 km e as seções devem ficar a no máximo ~340 m uma da outra.'));
+c.push(P('Na Parte 2, o rio e as seções vieram prontos (desenhados por um técnico da ANA) e serviram para conferir a instalação. Nas outras barragens, é você quem desenha os dois — é a etapa que exige prática de SIG e a que mais influencia o resultado. Refaça a 23508 desenhando:'));
+c.push(P('18. Abra um projeto novo (Projeto → Novo) e rode de novo o 1 - Cria Ambiente com o ID 23508, mas escolha **outra Pasta de Trabalho** (ex.: Documentos\\Barragens\\23508_desenho) — na mesma pasta, as camadas da Parte 2 seriam apagadas. No log, a linha **Dmax (extensao da mancha) = 6.77 km** indica que o rio deve ter cerca de 6,8 km.'));
 c.push(P('19. **Rio** (camada 23508_Rio):'));
 c.push(SUB('a) No painel Camadas, clique em 23508_Rio e ligue a edição (ícone do lápis).'));
 c.push(SUB('b) Clique no botão **Adicionar Linha** (à direita do disquete, ver a barra de edição do passo 14). Comece junto ao pino da barragem e vá clicando pelo fundo do vale, rio abaixo, até cerca de 6,8 km (o Dmax). Clique com o botão direito para terminar e confirme com OK.'));
 c.push(SUB('c) Salve a edição (disquete). O rio é uma linha só, sempre pelo ponto mais baixo do vale.'));
 c.push(P('20. **Seções** (camada 23508_SecTrans):'));
 c.push(SUB('a) Clique em 23508_SecTrans, ligue a edição e use Adicionar Linha. Cada seção é uma reta (um clique em cada lado e botão direito para terminar) que atravessa o vale de uma encosta à outra, perpendicular ao rio.'));
-c.push(SUB('b) Regras: toda seção tem que cruzar o rio (as que não cruzam são ignoradas); as seções não podem se cruzar; cada uma deve ir além da área que pode inundar, até terreno mais alto dos dois lados; comece perto da barragem e vá até o fim do rio; ponha mais seções onde o vale estreita, alarga ou faz curva.'));
+c.push(SUB('b) Regras: toda seção tem que cruzar o rio (as que não cruzam são ignoradas); as seções não podem se cruzar; cada uma deve ir além da área que pode inundar, até terreno mais alto dos dois lados; comece perto da barragem e vá até o fim do rio. Não existe uma distância fixa entre elas: ponha seções mais próximas onde o vale estreita, alarga ou faz curva. Neste exemplo, o técnico usou 55 seções.'));
 c.push(SUB('c) Salve a edição e desligue o lápis.'));
 c.push(P('21. Rode o 2 - Rio e Seções e o 3-5, como nos passos 15 e 16, com a nova Pasta de Trabalho.'));
 c.push(P('22. Compare com a Parte 2: arraste os arquivos B23508_Rio e B23508_Secoes_Transversais (pasta exemplos) por cima do seu desenho — compare com a figura do passo 15 — e veja no log a linha "Area inundada". O resultado não precisa ser igual aos 120–127 ha da Parte 2: a diferença vem do desenho. Se ficar muito diferente, procure onde o seu desenho se afasta do técnico (seções curtas que não chegam ao terreno alto, rio fora do fundo do vale, seções muito espaçadas).'));
-c.push(P('Numa barragem real, o processo é este: Parte 2 com o rio e as seções desenhados como na Parte 3 — só que sem o desenho do técnico para conferir.'));
+// ---------------- Parte 4
+c.push(H('Parte 4 — Fazer outra barragem'));
+c.push(P('O processo é o mesmo da 23508, com o rio e as seções desenhados por você.'));
+c.push(P('23. Abra um projeto novo (Projeto → Novo) e abra o **1 - Cria Ambiente**. Escolha **uma Pasta de Trabalho só para essa barragem** e, em **ID da Barragem**, digite o código dela no SNISB.'));
+c.push(P('24. O cadastro que vem no pacote tem apenas as barragens **fiscalizadas pela ANA**. Se a sua é uma delas, vá para o passo 25. Se é fiscalizada por **outro órgão**, preencha também estes campos:'));
+c.push(SUB('a) **Longitude (X)** e **Latitude (Y)** da barragem, em graus decimais, com o sinal de menos (exemplo: −47,1234 e −15,1234; ao norte do Equador, a latitude fica sem o menos). Deixe o Sistema de coordenadas em EPSG:4326. Não precisa mexer no Fuso: ele é calculado pela coordenada.'));
+c.push(SUB('b) **Volume do reservatório**, em hm³ (1 hm³ = 1 milhão de m³; por exemplo, 250.000 m³ = 0,25 hm³).'));
+c.push(SUB('c) **Altura da barragem**, em metros.'));
+c.push(P('25. Clique em **Executar** e anote no log o **Dmax** (comprimento do rio). Confira se o pino caiu no lugar certo. Se você preencheu os campos do passo 24, a linha SNISB não aparece no log — é normal.'));
+c.push(P('26. Desenhe o rio e as seções como nos passos 19 e 20, usando o Dmax que você anotou.'));
+c.push(P('27. Rode o **2 - Rio e Seções** e o **3-5 - Hidráulica + Mancha + Perigo**, como nos passos 15 e 16, com a Pasta de Trabalho e o ID dessa barragem.'));
 
 // ---------------- Problemas
 c.push(H('Se algo der errado'));
